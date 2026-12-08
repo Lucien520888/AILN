@@ -1,0 +1,188 @@
+{
+  "meta": {
+    "round": "R1",
+    "date": "2026-11-20",
+    "note": "缺陷复现附件：每条给出页面名、存档副本/前置状态、输入、随机源、观察结果。逻辑级用例的“存档副本”以其前置状态代替。",
+    "harness": ["tests/r1-acceptance.js", "tests/r1-readonly.js"]
+  },
+  "D-01": {
+    "title": "只读模式下剧情结算仍写入数值",
+    "page": "story（剧情结算卡 → 确认并写入）",
+    "save": {
+      "money": 100,
+      "stress": 10,
+      "tiredness": 10,
+      "location": "park",
+      "passage": "Bedroom",
+      "combat": 0,
+      "player": { "name": "P" },
+      "aili": {
+        "schemaVersion": 99,
+        "settings": {
+          "enabled": true,
+          "enableFloatButton": true,
+          "dailyLimit": 2,
+          "defaultNodes": 3,
+          "defaultRating": "mature",
+          "allowStatWrite": true,
+          "enablePortrait": false,
+          "pregnancyWarning": true
+        },
+        "cast": {
+          "c1": {
+            "id": "c1",
+            "name": "旧存档角色",
+            "gender": "female",
+            "ageBand": "young",
+            "spots": [{ "location": "park", "slots": ["afternoon"], "weight": 5 }],
+            "meetable": true,
+            "romanceable": true,
+            "traits": [{ "tag": "冷淡", "behavior": "话少" }],
+            "speech": { "sentenceLength": "short", "honorific": false, "catchphrases": [], "bannedWords": [] },
+            "facts": [],
+            "bannedLocations": [],
+            "relation": { "favor": 42, "trust": 30, "friction": 5, "stage": "familiar" },
+            "appearance": { "hairColour": "black", "build": "slim", "height": 160 },
+            "meta": { "version": 1, "createdBy": "manual", "rating": "mature", "createdAt": 1 }
+          }
+        },
+        "memory": { "c1": { "milestones": [{ "text": "旧里程碑", "channel": "meet", "at": 1 }], "summary": "", "recent": [] } },
+        "runtime": {
+          "dayKey": "2026-11-20",
+          "dailyCount": 1,
+          "cooldowns": {},
+          "lastMeet": {},
+          "lastSettle": "",
+          "dailyStats": {},
+          "storyRuns": {},
+          "appointments": [],
+          "dryRuns": [],
+          "flags": {}
+        },
+        "assets": { "c1": { "thumb": "data:image/webp;base64,AA" } }
+      }
+    },
+    "input": "剧情结算 effects = { bond: 5, money: 10 }，点击“确认并写入”",
+    "randomSource": "无（不涉及随机）",
+    "observed": "aili.cast.c1.relation.favor 42 → 47；money 100 → 110；runtime.dailyStats 新增 2 个键；写入器回报 applied=[custom_favor,player_money]",
+    "expected": "只读安全模式不写入、不删除；数值保持 42 / 100"
+  },
+  "D-02": {
+    "title": "惠特尼 love 已达上限 25 后，剧情仍能写入到 28",
+    "page": "story（剧情结算 → 确认并写入）",
+    "save": {
+      "aili": {
+        "schemaVersion": 2,
+        "settings": { "allowStatWrite": true, "dailyLimit": 2, "defaultNodes": 3, "defaultRating": "mature", "enabled": true, "enableFloatButton": true, "enablePortrait": false, "pregnancyWarning": true },
+        "cast": {
+          "cw": {
+            "id": "cw",
+            "name": "惠特尼",
+            "gender": "female",
+            "ageBand": "young",
+            "spots": [{ "location": "school", "slots": ["afternoon"], "weight": 5 }],
+            "meetable": true,
+            "romanceable": true,
+            "traits": [{ "tag": "强势", "behavior": "嘴上不饶人" }],
+            "speech": { "sentenceLength": "short", "honorific": false, "catchphrases": [], "bannedWords": [] },
+            "facts": [],
+            "bannedLocations": [],
+            "takeover": { "vanillaName": "Whitney" },
+            "relation": { "favor": 50, "trust": 40, "friction": 0, "stage": "familiar" },
+            "appearance": { "hairColour": "brown", "build": "slim", "height": 165 },
+            "meta": { "version": 1, "createdBy": "manual", "rating": "mature", "createdAt": 1 }
+          }
+        },
+        "memory": {},
+        "runtime": { "dayKey": "2026-11-20", "dailyCount": 0, "cooldowns": {}, "lastMeet": {}, "lastSettle": "", "dailyStats": {}, "storyRuns": {}, "appointments": [], "dryRuns": [], "flags": {} },
+        "assets": {}
+      }
+    },
+    "preconditions": "运行时 C.npc.Whitney.love = 25（原版过场/事件已推到上限）；wikifier('npcincr', …) 可用",
+    "input": "剧情结算 effects = { love: 3 }",
+    "randomSource": "无",
+    "observed": "love 25 → 28，结算未出瓶颈提示",
+    "expected": "停在 25 或给出瓶颈提示；不得越过角色上限"
+  },
+  "D-03": {
+    "title": "摩擦 ≥ 20 时，占档冲突与禁区地点两条规则被跳过",
+    "page": "约见判定（代码判定层；页面为 list 的约见入口）",
+    "save": {
+      "aili": {
+        "cast": {
+          "c1": {
+            "id": "c1",
+            "name": "测试角色",
+            "relation": { "favor": 50, "trust": 50, "friction": 30, "stage": "familiar" },
+            "bannedLocations": ["lake"],
+            "spots": [{ "location": "park", "slots": ["night"], "weight": 5 }]
+          }
+        },
+        "runtime": { "dayKey": "2026-11-20", "appointments": [{ "id": "a1", "castId": "c1", "dayKey": "2026-11-20", "slot": "night", "location": "park", "acceptance": "accepted", "willNoShow": false }] }
+      }
+    },
+    "input": "evaluateAppointment({favor:50, trust:50, friction:30, dayKey:'d', slot:'night', location:'lake'}, existing=[同段 park 约见], bannedLocations=['lake'], rng=()=>0.5)",
+    "randomSource": "固定 0.5",
+    "observed": "decision = accept（理由“有点别扭，但还是答应了”）；禁区地点同样 accept",
+    "expected": "同时段已有约 → decline；地点属禁区 → decline"
+  },
+  "D-04": {
+    "title": "30 条骨架全部只有 1–2 个节点（设计 3–8）",
+    "page": "story（骨架列表）",
+    "save": null,
+    "input": "data/skeletons/*.json（30 条）",
+    "randomSource": "无",
+    "observed": "节点数分布 {1: 11, 2: 19}；最少 1、最多 2",
+    "expected": "3–8 节点，且 8 节点时分段生成"
+  },
+  "D-05": {
+    "title": "设置页“默认节点数”不生效",
+    "page": "settings（默认节点数）→ story",
+    "save": { "aili": { "settings": { "defaultNodes": 8 } } },
+    "input": "把 defaultNodes 设为 3 / 6 / 8，分别开一段剧情",
+    "randomSource": "无",
+    "observed": "节点数始终等于骨架自带节点数（1 或 2），与设置无关",
+    "expected": "按设置生成 3 / 6 / 8 节点"
+  },
+  "D-06": {
+    "title": "常驻相遇忽略角色禁区地点",
+    "page": "list（恋爱名单，地点 lake，afternoon）",
+    "save": {
+      "aili": {
+        "cast": {
+          "c1": {
+            "id": "c1",
+            "name": "测试角色",
+            "meetable": true,
+            "spots": [{ "location": "lake", "slots": ["afternoon"], "weight": 10 }],
+            "bannedLocations": ["lake"],
+            "relation": { "favor": 30, "trust": 20, "friction": 5, "stage": "familiar" }
+          }
+        }
+      }
+    },
+    "input": "rollEncounter(c1, '2026-11-20', 'afternoon', 'lake')",
+    "randomSource": "确定性哈希 dayKey+slot+castId+location",
+    "observed": "present = true，名单页出现“打招呼”",
+    "expected": "禁区地点 present = false"
+  },
+  "D-07": {
+    "title": "剧情演到第 2 节点退出：整段作废，且已扣每日次数",
+    "page": "story（演到节点 2/N → 关闭面板/返回）",
+    "save": { "aili": { "runtime": { "dailyCount": 0 }, "cast": { "c1": { "relation": { "favor": 20, "trust": 20, "friction": 5 } } } } },
+    "input": "skel_daily_greet（2 节点），点第 1 个选项后退出",
+    "randomSource": "无",
+    "observed": "无结算卡、无 dryRuns、无记忆里程碑；开始时已 commitRun，dailyCount +1",
+    "expected": "按已完成节点结算，不整段作废"
+  },
+  "D-08": {
+    "title": "剧情扩写没有模块级并发闸",
+    "page": "story（生成中）",
+    "save": null,
+    "input": "并发两次 fillStory(同一 card/skeleton)",
+    "randomSource": "无",
+    "observed": "两次调用共发出 2 次模型请求；聊天侧有“并发保护”，剧情侧没有",
+    "expected": "第二次被拒（或复用一个在途请求）",
+    "note": "页面在开始时会清空列表，双击在 UI 上难以复现，按 P3 处理"
+  }
+}

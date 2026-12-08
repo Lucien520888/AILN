@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "outDir": "./build-test",
+    "rootDir": ".",
+    "declaration": false,
+    "esModuleInterop": true,
+    "types": ["node"]
+  },
+  "include": [
+    "src/core/**/*",
+    "src/world/**/*",
+    "src/ai/**/*",
+    "src/bridge/**/*",
+    "src/utils/**/*",
+    "tests/**/*"
+  ]
+}

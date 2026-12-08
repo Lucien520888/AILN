@@ -1,0 +1,82 @@
+{
+  "generatedAt": "2026-11-20T21:43:30",
+  "source": "D:\\Downloads\\孤儿\\DoL-ModLoader_反编译\\assets\\www\\index.html",
+  "sourceBytes": 65490748,
+  "searchCounts": {
+    "money": 416,
+    "stress": 742,
+    "tiredness": 162,
+    "fame": 592,
+    "fameTotal": 10,
+    "npcincr": 6219,
+    "mental": 0,
+    "tired": 0
+  },
+  "vars": [
+    {
+      "name": "money",
+      "key": "$money",
+      "type": "number",
+      "verified": true,
+      "write": "direct",
+      "evidence": "set $money to 500 @ init"
+    },
+    {
+      "name": "stress",
+      "key": "$stress",
+      "type": "number",
+      "verified": true,
+      "write": "direct",
+      "evidence": "$stress 出现 742 次；样例 stress -4",
+      "note": "方案里的「精神」在本版本对应 $stress（$mental 不存在）"
+    },
+    {
+      "name": "tiredness",
+      "key": "$tiredness",
+      "type": "number",
+      "verified": true,
+      "write": "direct",
+      "evidence": "$tiredness 出现 162 次；样例 <<set $tiredness to 0>>",
+      "note": "方案里的「疲惫」对应 $tiredness；$tired 不存在"
+    },
+    {
+      "name": "fame",
+      "key": "$fame",
+      "type": "object",
+      "verified": true,
+      "write": "unsupported",
+      "evidence": "function fameTotal() {\n\tlet result = 0;\n\tfor (const key in V.fame) {\n\t\tresult += V.fame[key];\n\t}",
+      "note": "聚合值由 fameTotal() 求和得出，没有单一字段可加；写入暂不接，结算卡按跳过处理"
+    },
+    {
+      "name": "love",
+      "key": "C.npc.<Name>.love",
+      "type": "number",
+      "verified": true,
+      "write": "wikifier:npcincr",
+      "evidence": "npcincr 用法 6219 次，例如 <<npcincr Robin love 100>>",
+      "note": "只允许 Robin / Whitney / Kylar / Sydney / Alex"
+    },
+    {
+      "name": "lust",
+      "key": "C.npc.<Name>.lust",
+      "type": "number",
+      "verified": true,
+      "write": "wikifier:npcincr",
+      "evidence": "npcincr 用法 6219 次，例如 <<npcincr Robin lust 100>>",
+      "note": "只允许 Robin / Whitney / Kylar / Sydney / Alex"
+    }
+  ],
+  "absent": [
+    {
+      "name": "mental",
+      "key": "$mental",
+      "verified": false
+    },
+    {
+      "name": "tired",
+      "key": "$tired",
+      "verified": false
+    }
+  ]
+}

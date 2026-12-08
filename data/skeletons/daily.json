@@ -1,0 +1,790 @@
+[
+  {
+    "id": "skel_daily_greet",
+    "type": "daily",
+    "title": "偶遇打招呼",
+    "reusable": "high",
+    "gate": {
+      "bond": 0,
+      "trust": 0,
+      "frictionMax": 80,
+      "stages": [
+        "stranger",
+        "familiar",
+        "ambiguous",
+        "together"
+      ]
+    },
+    "places": [
+      "park",
+      "school",
+      "town",
+      "cafe"
+    ],
+    "times": [
+      "morning",
+      "afternoon",
+      "evening"
+    ],
+    "cooldownDays": 0,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "在喷泉边撞见，对方先注意到你",
+        "npcSlot": "占位对白：认出对方，语气符合人设",
+        "options": [
+          {
+            "id": "o1",
+            "text": "主动打招呼",
+            "hint": "轻松",
+            "effects": {
+              "bond": 2,
+              "trust": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "装作没看见",
+            "hint": "冷淡",
+            "effects": {
+              "friction": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "话头接上，两个人都没有急着走",
+        "npcSlot": "占位对白：随口问一句近况",
+        "options": [
+          {
+            "id": "o1",
+            "text": "顺着聊两句",
+            "hint": "自然",
+            "effects": {
+              "bond": 1,
+              "trust": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "点头就走",
+            "hint": "收住",
+            "effects": {
+              "bond": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "该走了，话还没收尾",
+        "npcSlot": "占位对白：先挪开一步，又停下",
+        "options": [
+          {
+            "id": "o1",
+            "text": "约下次再见",
+            "hint": "约",
+            "effects": {
+              "bond": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "自然告别",
+            "hint": "散",
+            "effects": {
+              "trust": 1
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "她抬眼看见你，手里的动作慢了半拍。",
+      "n2": "「今天倒是碰上你了。」她把话停在这里，等你接。",
+      "n3": "「那我先走了。」她走了两步，又回头看了一眼。"
+    }
+  },
+  {
+    "id": "skel_daily_errand",
+    "type": "daily",
+    "title": "顺手捎东西",
+    "reusable": "high",
+    "gate": {
+      "bond": 5
+    },
+    "places": [
+      "town",
+      "school",
+      "shopping_centre"
+    ],
+    "times": [
+      "morning",
+      "afternoon"
+    ],
+    "cooldownDays": 1,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "她手上多了一份不该自己拿的东西",
+        "npcSlot": "占位对白：嘴上说不用帮忙",
+        "options": [
+          {
+            "id": "o1",
+            "text": "顺手接过来",
+            "hint": "干脆",
+            "effects": {
+              "bond": 3,
+              "trust": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "装作没看到",
+            "hint": "旁观",
+            "effects": {
+              "friction": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "东西送到了，她没马上让你走",
+        "npcSlot": "占位对白：找话留人，理由很牵强",
+        "options": [
+          {
+            "id": "o1",
+            "text": "留下帮完",
+            "hint": "帮",
+            "effects": {
+              "bond": 2,
+              "trust": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "交差就走",
+            "hint": "走",
+            "effects": {
+              "trust": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "忙完她顺口提了句今天",
+        "npcSlot": "占位对白：像随口，其实挑过话题",
+        "options": [
+          {
+            "id": "o1",
+            "text": "接话聊两句",
+            "hint": "聊",
+            "effects": {
+              "bond": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "说改天",
+            "hint": "收",
+            "effects": {
+              "trust": 1
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「不用，我自己拿得动。」她说得很快，手却没有往回缩。",
+      "n2": "「你急什么。」她挡在门口，语气却不像在拦人。",
+      "n3": "「今天还挺顺的。」她把东西放好，随口说。"
+    }
+  },
+  {
+    "id": "skel_daily_smalltalk",
+    "type": "daily",
+    "title": "闲聊打发时间",
+    "reusable": "high",
+    "gate": {},
+    "places": [
+      "cafe",
+      "pub",
+      "school",
+      "home"
+    ],
+    "times": [
+      "afternoon",
+      "evening"
+    ],
+    "cooldownDays": 0,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "两个人都被困在同一处等事情过去",
+        "npcSlot": "占位对白：先开口，聊无关紧要的事",
+        "options": [
+          {
+            "id": "o1",
+            "text": "接住话题",
+            "hint": "配合",
+            "effects": {
+              "bond": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "只嗯一声",
+            "hint": "冷淡",
+            "effects": {
+              "friction": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "时间过去，她发现自己比预想的更愿意说",
+        "npcSlot": "占位对白：说出一件小事，随后有点后悔",
+        "options": [
+          {
+            "id": "o1",
+            "text": "不追问",
+            "hint": "留白",
+            "effects": {
+              "trust": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "追问下去",
+            "hint": "逼近",
+            "effects": {
+              "bond": 1,
+              "friction": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "事情过去了，两个人还站在原地",
+        "npcSlot": "占位对白：谁都没提要走",
+        "options": [
+          {
+            "id": "o1",
+            "text": "再找一句话题",
+            "hint": "续",
+            "effects": {
+              "bond": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "一起往回走",
+            "hint": "同路",
+            "effects": {
+              "bond": 2
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「反正也没别的事。」她把杯子挪到两人中间。",
+      "n2": "「……这些其实不该跟你说。」她说完自己先顿了一下。",
+      "n3": "「反正也不急。」她说，脚尖在地上蹭了一下。"
+    }
+  },
+  {
+    "id": "skel_daily_rain",
+    "type": "daily",
+    "title": "躲雨",
+    "reusable": "high",
+    "gate": {
+      "bond": 10
+    },
+    "places": [
+      "park",
+      "school",
+      "town",
+      "beach"
+    ],
+    "times": [
+      "afternoon",
+      "evening"
+    ],
+    "cooldownDays": 2,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "雨来得急，两个人挤进同一处檐下",
+        "npcSlot": "占位对白：抱怨天气，掩饰不自在",
+        "options": [
+          {
+            "id": "o1",
+            "text": "把伞让出一半",
+            "hint": "照顾",
+            "effects": {
+              "bond": 2,
+              "trust": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "保持距离",
+            "hint": "克制",
+            "effects": {}
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "雨小了，她还没动",
+        "npcSlot": "占位对白：看着雨，不看你",
+        "options": [
+          {
+            "id": "o1",
+            "text": "把伞往她那边偏",
+            "hint": "让",
+            "effects": {
+              "bond": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "问她要不要一起走",
+            "hint": "问",
+            "effects": {
+              "bond": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "走到岔路口",
+        "npcSlot": "占位对白：停下，等对方选方向",
+        "options": [
+          {
+            "id": "o1",
+            "text": "绕远送她",
+            "hint": "送",
+            "effects": {
+              "bond": 2,
+              "trust": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "在这里分开",
+            "hint": "分",
+            "effects": {
+              "trust": 1
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「这雨真会挑时候。」她往墙边又退了半步，肩膀还是挨着。",
+      "n2": "「雨快停了。」她说，却没有往外走。",
+      "n3": "「我往这边。」她指了指，脚步却慢着。"
+    }
+  },
+  {
+    "id": "skel_daily_meal",
+    "type": "daily",
+    "title": "一起吃饭",
+    "reusable": "high",
+    "gate": {
+      "bond": 15
+    },
+    "places": [
+      "cafe",
+      "home",
+      "pub"
+    ],
+    "times": [
+      "afternoon",
+      "evening"
+    ],
+    "cooldownDays": 1,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "她端着两份吃的，说多拿了一份",
+        "npcSlot": "占位对白：把多的一份推过来",
+        "options": [
+          {
+            "id": "o1",
+            "text": "收下并道谢",
+            "hint": "直接",
+            "effects": {
+              "bond": 2,
+              "trust": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "问是不是特意带的",
+            "hint": "戳破",
+            "effects": {
+              "bond": 1,
+              "friction": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "吃饭时她一直把你爱吃的往这边推",
+        "npcSlot": "占位对白：装作只是吃不下了",
+        "options": [
+          {
+            "id": "o1",
+            "text": "也把菜推回去",
+            "hint": "对等",
+            "effects": {
+              "bond": 1,
+              "trust": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "安静吃完",
+            "hint": "平常",
+            "effects": {
+              "bond": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "吃完她收拾得比平时慢",
+        "npcSlot": "占位对白：拖着不收，像还有话",
+        "options": [
+          {
+            "id": "o1",
+            "text": "帮着收",
+            "hint": "搭手",
+            "effects": {
+              "bond": 1,
+              "trust": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "等她一起走",
+            "hint": "等",
+            "effects": {
+              "bond": 2
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「多拿的，不吃浪费。」她把盘子放得很轻。",
+      "n2": "「你吃你的，别看我。」她自己先低头了。",
+      "n3": "「你先放那儿吧。」她嘴上这么说，手一直没停。"
+    }
+  },
+  {
+    "id": "skel_daily_walk",
+    "type": "daily",
+    "title": "同路一段",
+    "reusable": "high",
+    "gate": {
+      "bond": 5
+    },
+    "places": [
+      "town",
+      "school",
+      "park",
+      "alley"
+    ],
+    "times": [
+      "morning",
+      "afternoon",
+      "evening"
+    ],
+    "cooldownDays": 0,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "两人的去向正好顺路",
+        "npcSlot": "占位对白：说一句「正好」，先走慢半步",
+        "options": [
+          {
+            "id": "o1",
+            "text": "放慢脚步",
+            "hint": "跟上她的节奏",
+            "effects": {
+              "bond": 2,
+              "trust": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "加快走过",
+            "hint": "拉开",
+            "effects": {
+              "friction": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "路走到一半，她放慢了脚步",
+        "npcSlot": "占位对白：找话，又像在拖时间",
+        "options": [
+          {
+            "id": "o1",
+            "text": "也跟着慢下来",
+            "hint": "随",
+            "effects": {
+              "bond": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "问她是不是有事",
+            "hint": "问",
+            "effects": {
+              "trust": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "到了分岔口",
+        "npcSlot": "占位对白：停住，把选择交给你",
+        "options": [
+          {
+            "id": "o1",
+            "text": "陪她多走一段",
+            "hint": "绕路",
+            "effects": {
+              "bond": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "按原路分开",
+            "hint": "分",
+            "effects": {
+              "trust": 1
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「正好顺路。」她说完，脚步却没跟上自己的话。",
+      "n2": "「不急。」她说，脚步已经先慢了半拍。",
+      "n3": "「你往哪边？」她问，手插在口袋里。"
+    }
+  },
+  {
+    "id": "skel_daily_tease",
+    "type": "daily",
+    "title": "拿话逗人",
+    "reusable": "high",
+    "gate": {
+      "bond": 15,
+      "frictionMax": 60
+    },
+    "places": [
+      "school",
+      "town",
+      "pub",
+      "arcade"
+    ],
+    "times": [
+      "afternoon",
+      "evening"
+    ],
+    "cooldownDays": 1,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "她抓住你一个小疏漏不放",
+        "npcSlot": "占位对白：带着笑意地挤兑一句",
+        "options": [
+          {
+            "id": "o1",
+            "text": "还嘴",
+            "hint": "接招",
+            "effects": {
+              "bond": 2,
+              "friction": -1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "不接",
+            "hint": "让话落地",
+            "effects": {
+              "bond": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "她被逗得没绷住",
+        "npcSlot": "占位对白：笑了一下，马上收回去",
+        "options": [
+          {
+            "id": "o1",
+            "text": "见好就收",
+            "hint": "收",
+            "effects": {
+              "trust": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "再添一句",
+            "hint": "追",
+            "effects": {
+              "bond": 1,
+              "friction": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "笑过之后她假装生气",
+        "npcSlot": "占位对白：板着脸，眼睛里还有笑意",
+        "options": [
+          {
+            "id": "o1",
+            "text": "认下这个玩笑",
+            "hint": "认",
+            "effects": {
+              "bond": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "把话转回正经",
+            "hint": "转",
+            "effects": {
+              "trust": 1
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「这话你自己听听，站得住吗？」她挑了下眉，眼底是笑的。",
+      "n2": "「有什么好笑的。」她别过脸，嘴角还没压下去。",
+      "n3": "「你再笑。」她瞪过来，自己先没忍住。"
+    }
+  },
+  {
+    "id": "skel_daily_habit",
+    "type": "daily",
+    "title": "被记住的习惯",
+    "reusable": "high",
+    "gate": {
+      "bond": 25,
+      "trust": 10
+    },
+    "places": [
+      "cafe",
+      "home",
+      "park"
+    ],
+    "times": [
+      "morning",
+      "afternoon"
+    ],
+    "cooldownDays": 3,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "她做了件小事，正好对上你的习惯",
+        "npcSlot": "占位对白：只说「顺手」",
+        "options": [
+          {
+            "id": "o1",
+            "text": "点破她记得",
+            "hint": "让她承认",
+            "effects": {
+              "bond": 2,
+              "trust": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "当作没注意",
+            "hint": "留面子",
+            "effects": {
+              "trust": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "你发现她记得的比说出来的多",
+        "npcSlot": "占位对白：被点破后先否认",
+        "options": [
+          {
+            "id": "o1",
+            "text": "当面点破",
+            "hint": "点破",
+            "effects": {
+              "bond": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "装作没注意",
+            "hint": "装",
+            "effects": {
+              "trust": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "她有点不自在",
+        "npcSlot": "占位对白：把话题往别处带",
+        "options": [
+          {
+            "id": "o1",
+            "text": "把这件事轻轻带过",
+            "hint": "带过",
+            "effects": {
+              "trust": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "说你也记得她的习惯",
+            "hint": "回应",
+            "effects": {
+              "bond": 2
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "她把东西放在你顺手的位置，说：「刚好看到了。」",
+      "n2": "「顺手而已。」她说得太快，像早就准备好了。",
+      "n3": "「说这个干嘛。」她低头整理袖口。"
+    }
+  }
+]

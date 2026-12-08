@@ -1,0 +1,303 @@
+[
+  {
+    "id": "skel_gift_give",
+    "type": "gift",
+    "title": "送礼",
+    "reusable": "limited",
+    "gate": {
+      "bond": 40,
+      "trust": 20
+    },
+    "places": [
+      "home",
+      "cafe",
+      "park"
+    ],
+    "times": [
+      "afternoon",
+      "evening"
+    ],
+    "cooldownDays": 20,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "她准备了东西，嘴上说是顺手带的",
+        "npcSlot": "占位对白：递过来，盯着你的反应",
+        "options": [
+          {
+            "id": "o1",
+            "text": "收下并说喜欢",
+            "hint": "直接",
+            "effects": {
+              "bond": 3,
+              "trust": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "问花了多少钱",
+            "hint": "算账",
+            "effects": {
+              "bond": 1,
+              "friction": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "她看你拆开，嘴上还在找补",
+        "npcSlot": "占位对白：先说不是特意准备的",
+        "options": [
+          {
+            "id": "o1",
+            "text": "认真道谢",
+            "hint": "谢",
+            "effects": {
+              "bond": 2,
+              "trust": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "先逗她一句",
+            "hint": "逗",
+            "effects": {
+              "bond": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "东西收下了，气氛松下来",
+        "npcSlot": "占位对白：解释为什么选这个，说得很简短",
+        "options": [
+          {
+            "id": "o1",
+            "text": "问她为什么选这个",
+            "hint": "问",
+            "effects": {
+              "trust": 1,
+              "bond": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "说下次换你送",
+            "hint": "回礼",
+            "effects": {
+              "bond": 2
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「顺手带的，不喜欢就扔了。」她把东西递过来，手没收回去。",
+      "n2": "「别多想，就是顺手。」她盯着你的手，没看你的脸。",
+      "n3": "「看着适合你。」她说完，先移开了视线。"
+    }
+  },
+  {
+    "id": "skel_gift_receive",
+    "type": "gift",
+    "title": "被送",
+    "reusable": "limited",
+    "gate": {
+      "bond": 35,
+      "trust": 20
+    },
+    "places": [
+      "home",
+      "cafe",
+      "school"
+    ],
+    "times": [
+      "morning",
+      "afternoon",
+      "evening"
+    ],
+    "cooldownDays": 20,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "你给她带了东西",
+        "npcSlot": "占位对白：先推一次，第二次才收",
+        "options": [
+          {
+            "id": "o1",
+            "text": "坚持让她收下",
+            "hint": "稳",
+            "effects": {
+              "bond": 2,
+              "trust": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "收回来说下次",
+            "hint": "退",
+            "effects": {
+              "bond": -1,
+              "friction": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "她把东西放的位置，比说出口的话更说明问题",
+        "npcSlot": "占位对白：说「放这儿就行」",
+        "options": [
+          {
+            "id": "o1",
+            "text": "不点破",
+            "hint": "留白",
+            "effects": {
+              "bond": 1,
+              "trust": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "笑她嘴硬",
+            "hint": "逗",
+            "effects": {
+              "bond": 2,
+              "friction": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "她收下后反复看了一遍",
+        "npcSlot": "占位对白：嘴上评价很淡，手没放下",
+        "options": [
+          {
+            "id": "o1",
+            "text": "让她现在就试试",
+            "hint": "试",
+            "effects": {
+              "bond": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "说不喜欢可以换",
+            "hint": "留退路",
+            "effects": {
+              "trust": 2
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「不用给我带东西。」她推了一次，第二次没推。",
+      "n2": "「放这儿就行。」那个位置，是她每天都会看到的地方。",
+      "n3": "「还行。」她说着，又翻过来看了一眼背面。"
+    }
+  },
+  {
+    "id": "skel_gift_find",
+    "type": "gift",
+    "title": "意外发现",
+    "reusable": "once",
+    "gate": {
+      "bond": 45,
+      "trust": 30
+    },
+    "places": [
+      "home",
+      "school"
+    ],
+    "times": [
+      "afternoon",
+      "evening"
+    ],
+    "cooldownDays": 0,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "你在她的地方看到一件不该在那儿的东西",
+        "npcSlot": "占位对白：被发现时先愣住，随后找话遮",
+        "options": [
+          {
+            "id": "o1",
+            "text": "装作没看见",
+            "hint": "留面子",
+            "effects": {
+              "trust": 2,
+              "bond": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "直接问",
+            "hint": "戳破",
+            "effects": {
+              "trust": 1,
+              "friction": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "她最后没遮住，索性承认了",
+        "npcSlot": "占位对白：承认，但要求你别往外说",
+        "options": [
+          {
+            "id": "o1",
+            "text": "答应并守住",
+            "hint": "承诺",
+            "effects": {
+              "trust": 3,
+              "bond": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "拿这件事开玩笑",
+            "hint": "轻慢",
+            "effects": {
+              "friction": 3,
+              "trust": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "那件东西的来历还没说完",
+        "npcSlot": "占位对白：只讲一半，剩下的一半留着",
+        "options": [
+          {
+            "id": "o1",
+            "text": "问到底",
+            "hint": "追",
+            "effects": {
+              "trust": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "到此为止",
+            "hint": "停",
+            "effects": {
+              "trust": 1,
+              "bond": 1
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "她顺着你的视线看过去，整个人先僵了一下。",
+      "n2": "「……你别说出去。」她这次没有找话遮。",
+      "n3": "「这个啊……」她把东西收回去，「以后再跟你说。」"
+    }
+  }
+]

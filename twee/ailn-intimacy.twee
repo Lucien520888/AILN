@@ -1,0 +1,159 @@
+:: AILN Intimacy
+<!--
+  AILN same-bed encounter — runs the vanilla combat/intimacy engine unchanged.
+  Entered from the AILN interaction panel. The target NPC (an AILN-injected
+  named NPC) is prepared by JS before navigation:
+    $ailnIntimacyNpc = "<vanilla name>"
+    $ailnIntimacyReturn = "<passage to return to>"
+  Everything from <<npc>> onward is the vanilla pipeline: the named NPC is
+  loaded into $NPCList[0], <<maninit>> sets $combat=1 and combat stats, and
+  <<actionsman>> / <<stateman>> drive the vanilla turn engine. All numerical
+  settlement is therefore the game's own — the mod writes nothing here.
+-->
+<<silently>>
+<<run typeof window.ailnInstallCombatProbe === "function" ? window.ailnInstallCombatProbe() : null>>
+<<set $ailnIntimacyEntered to 1>>
+<!-- Self-heal old buggy encounters: previous versions re-added the NPC every
+     other turn, leaving $enemyno/$npc at 2-3. Force one clean re-init. -->
+<<if ($enemyno gt 1 or ($npc isnot undefined and $npc.length gt 1)) and $ailnIntimacyStart isnot 1>>
+	<<set $ailnIntimacyStart to 1>>
+	<<set $ailnIntimacyInited to 0>>
+<</if>>
+<<if !$ailnIntimacyInited>>
+<!-- Start from a clean penetration state. A previous combat can leave
+     $vaginatarget/$vaginastate pointing at another NPC; maninit does not reset
+     those, and double-penetration then reports "penis has escaped". -->
+<<set $npc to []>>
+<<set $npcnum to []>>
+<<set $npcrow to []>>
+<<set $enemyno to 0>>
+<<set $enemynomax to 0>>
+<<set $vaginause to 0>>
+<<set $vaginastate to 0>>
+<<set $vaginatarget to 0>>
+<<set $vaginadoubletarget to 0>>
+<<set $anususe to 0>>
+<<set $anusstate to 0>>
+<<set $anustarget to 0>>
+<<set $penisuse to 0>>
+<<set $penisstate to 0>>
+<<set $penistarget to 0>>
+<!-- One partner cannot perform double penetration. With a single NPC the
+     double-vaginal branch sees $vaginatarget === _n and reports "penis has
+     escaped" even after a clean init. Disable the double branches for this
+     encounter and restore the player's settings on the finish page. -->
+<<set $ailnIntimacyDoubleVagina to $settings.vaginalDoubleEnabled>>
+<<set $ailnIntimacyDoubleAnal to $settings.analDoubleEnabled>>
+<<set $settings.vaginalDoubleEnabled to false>>
+<<set $settings.analDoubleEnabled to false>>
+<<set $ailnIntimacyInited to 1>>
+<</if>>
+<</silently>>
+<<if $ailnIntimacyStart is 1 or $sexstart is 1>>
+	<<set $ailnIntimacyStart to 0>>
+	<<set $sexstart to 0>>
+	<!-- One-time setup only. Vanilla's Robin Room Bed Sex does the same: it
+	     never adds an NPC on later turns. Re-running <<npc>> here used to add
+	     another partner every other turn (the "three penises" bug). -->
+	<<clearnpc>>
+	<<consensual 1>>
+	<<set $consensual to 1>>
+	<<neutral 1>>
+	<<npc $ailnIntimacyNpc>>
+	<<person1>>
+	<!-- Vanilla's ejaculation widget pulls out when the partner's
+	     pregnancyAvoidance is 80+. Canon takeover lovers can carry that value
+	     from their normal encounter template, making this romance scene end in
+	     a last-second withdrawal every time. Clear it for this encounter; an
+	     explicit player "pull out" action sets its own flag and is still
+	     respected. -->
+	<<set $NPCList[0].pregnancyAvoidance to 0>>
+	<<maninit>>
+	<<set $enemytrust += 100>>
+	<<set $enemyhealth to 600>><<set $enemyhealthmax to 600>>
+	<<promiscuity1>>
+<</if>>
+
+<!-- Defensive: keep the single partner's genitals a valid string state and
+     keep the double branches off for the whole rendered turn. A bad init or a
+     stale state would otherwise let penisinit see 0 while $vaginastate is set. -->
+<<set $settings.vaginalDoubleEnabled to false>>
+<<set $settings.analDoubleEnabled to false>>
+<<if $NPCList[0] and $NPCList[0].penis is 0>>
+	<<if $vaginause is "penis" and $vaginatarget is 0>>
+		<<if $vaginastate is "entrance">><<set $NPCList[0].penis to "vaginaentrance">>
+		<<elseif $vaginastate is "imminent">><<set $NPCList[0].penis to "vaginaimminent">>
+		<<elseif $vaginastate is "penetrated">><<set $NPCList[0].penis to "vagina">>
+		<<else>><<set $NPCList[0].penis to "clothed">>
+		<</if>>
+	<<else>>
+		<<set $NPCList[0].penis to ($NPCList[0].gender === "f" ? "none" : "clothed")>>
+	<</if>>
+<</if>>
+<<if $NPCList[0] and $NPCList[0].vagina is 0>>
+	<<set $NPCList[0].vagina to ($NPCList[0].gender === "m" ? "none" : "clothed")>>
+<</if>>
+
+<<effects>>
+<<effectsman>>
+<<man>>
+<<stateman>>
+<br><br>
+<<actionsman>>
+<<if $NPCList[0]>>
+<!-- Snapshot the final penetration state before endcombat clears $NPCList.
+     Read-only: the finish page uses it to explain the pregnancy result. -->
+<<set $ailnIntimacyLastPenis to $NPCList[0].penis>>
+<<set $ailnIntimacyLastCondom to (!!$NPCList[0].condom && !!$NPCList[0].condom.worn)>>
+<</if>>
+
+<<if _combatend>>
+	<span id="next"><<link [[Next|AILN Intimacy Finish]]>><</link>></span><<nexttext>>
+<<else>>
+	<span id="next"><<link [[Next|AILN Intimacy]]>><</link>></span><<nexttext>>
+<</if>>
+
+:: AILN Intimacy Finish
+<!-- Vanilla has already applied every stat change during combat. We only
+     undo the combat/clothing state and hand control back to the passage the
+     player came from. -->
+<!-- Vanilla combat passages run <<ejaculation>> on their finish page when the
+     enemy reached their limit. This passage previously skipped it, so
+     <<combatInseminate>> (and every NPC orgasm text) never ran. Do the same as
+     vanilla before leaving combat. -->
+<<if $NPCList[0] and $enemyarousal gte $enemyarousalmax>>
+<<set $NPCList[0].pregnancyAvoidance to 0>>
+<<set $ailnIntimacyVaginaBefore to ($cumLoads and $cumLoads.vagina ? $cumLoads.vagina.length : 0)>>
+<<set $ailnIntimacyAnusBefore to ($cumLoads and $cumLoads.anus ? $cumLoads.anus.length : 0)>>
+<<ejaculation>>
+<<set $ailnIntimacyVaginaAfter to ($cumLoads and $cumLoads.vagina ? $cumLoads.vagina.length : 0)>>
+<<set $ailnIntimacyAnusAfter to ($cumLoads and $cumLoads.anus ? $cumLoads.anus.length : 0)>>
+<br><br>
+<</if>>
+<<run _ailnIntimacyReport = (typeof window.ailnIntimacyReport === "function" ? window.ailnIntimacyReport() : "")>>
+<<clotheson>>
+<<endcombat>>
+<<set $ailnIntimacyEntered to 0>>
+<<set $ailnIntimacyInited to 0>>
+<<unset $ailnIntimacyLastPenis>>
+<<unset $ailnIntimacyLastCondom>>
+<<unset $ailnIntimacyVaginaBefore>>
+<<unset $ailnIntimacyAnusBefore>>
+<<unset $ailnIntimacyVaginaAfter>>
+<<unset $ailnIntimacyAnusAfter>>
+<<if $ailnIntimacyDoubleVagina isnot undefined>>
+	<<set $settings.vaginalDoubleEnabled to $ailnIntimacyDoubleVagina>>
+	<<unset $ailnIntimacyDoubleVagina>>
+<</if>>
+<<if $ailnIntimacyDoubleAnal isnot undefined>>
+	<<set $settings.analDoubleEnabled to $ailnIntimacyDoubleAnal>>
+	<<unset $ailnIntimacyDoubleAnal>>
+<</if>>
+<<if _ailnIntimacyReport>>
+<div class="ailn-intimacy-report" style="margin: 0.75em 0; padding: 0.6em 0.8em; border-left: 3px solid #b07cc6; background: rgba(176,124,198,0.08); line-height: 1.5;">_ailnIntimacyReport</div>
+<</if>>
+<<if $ailnIntimacyReturn and Story.has($ailnIntimacyReturn)>>
+	<<link [[返回|$ailnIntimacyReturn]]>><</link>>
+<<else>>
+	<<link [[返回|Bedroom]]>><</link>>
+<</if>>

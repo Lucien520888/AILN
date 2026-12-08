@@ -1,0 +1,713 @@
+[
+  {
+    "id": "skel_conflict_jealous",
+    "type": "conflict",
+    "title": "吃醋",
+    "reusable": "limited",
+    "gate": {
+      "bond": 35,
+      "trust": 15,
+      "frictionMax": 70,
+      "stages": [
+        "familiar",
+        "ambiguous",
+        "together"
+      ]
+    },
+    "places": [
+      "town",
+      "school",
+      "pub",
+      "park"
+    ],
+    "times": [
+      "afternoon",
+      "evening"
+    ],
+    "cooldownDays": 5,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "她看见你和别人说得太近",
+        "npcSlot": "占位对白：嘴上说没事，话短了半截",
+        "options": [
+          {
+            "id": "o1",
+            "text": "当场把态度说明白",
+            "hint": "明确",
+            "effects": {
+              "bond": 2,
+              "friction": -2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "先解释经过",
+            "hint": "辩解",
+            "effects": {
+              "friction": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "她要的是一句明确的态度，不是解释",
+        "npcSlot": "占位对白：给你最后一次把话说清的机会",
+        "options": [
+          {
+            "id": "o1",
+            "text": "把立场说死",
+            "hint": "和好路径",
+            "effects": {
+              "bond": 3,
+              "friction": -3
+            }
+          },
+          {
+            "id": "o2",
+            "text": "反过来怪她多想",
+            "hint": "拱火",
+            "effects": {
+              "friction": 3,
+              "bond": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "她等的是一个态度，不是解释",
+        "npcSlot": "占位对白：压着火，给你最后一次机会",
+        "options": [
+          {
+            "id": "o1",
+            "text": "把边界说清楚",
+            "hint": "定界",
+            "effects": {
+              "bond": 2,
+              "friction": -2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "先哄过去再说",
+            "hint": "拖",
+            "effects": {
+              "friction": 1
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「你们聊得挺开心。」她说这句话时没看你。",
+      "n2": "「我只想知道，你站哪边。」她终于抬起头。",
+      "n3": "「你不用解释那么多。」她说，「你就说以后怎么办。」"
+    }
+  },
+  {
+    "id": "skel_conflict_misread",
+    "type": "conflict",
+    "title": "误会",
+    "reusable": "limited",
+    "gate": {
+      "bond": 20,
+      "frictionMax": 80
+    },
+    "places": [
+      "school",
+      "town",
+      "home"
+    ],
+    "times": [
+      "morning",
+      "afternoon"
+    ],
+    "cooldownDays": 4,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "她听到的版本和事实差了一截",
+        "npcSlot": "占位对白：不问，直接按听到的做判断",
+        "options": [
+          {
+            "id": "o1",
+            "text": "把当时的原话还原",
+            "hint": "对事",
+            "effects": {
+              "trust": 2,
+              "friction": -2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "指责她轻信别人",
+            "hint": "对人",
+            "effects": {
+              "friction": 3,
+              "bond": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "她把听来的版本原样摆到你面前",
+        "npcSlot": "占位对白：不带情绪，只等你自己说",
+        "options": [
+          {
+            "id": "o1",
+            "text": "把当时的原话复述一遍",
+            "hint": "还原",
+            "effects": {
+              "trust": 3,
+              "friction": -2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "问她更信谁",
+            "hint": "反问",
+            "effects": {
+              "trust": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "误会松动了一点，但还没完全过去",
+        "npcSlot": "占位对白：语气缓下来，仍旧留着距离",
+        "options": [
+          {
+            "id": "o1",
+            "text": "约她当面把话说完",
+            "hint": "收尾",
+            "effects": {
+              "bond": 2,
+              "trust": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "给她时间",
+            "hint": "等",
+            "effects": {
+              "trust": 1
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「你不用解释，我都听说了。」她把「听说」两个字咬得很重。",
+      "n2": "「我听到的不是这样。」她把话放下，等你接。",
+      "n3": "「……我知道了。」她这么说，却没说不介意了。"
+    }
+  },
+  {
+    "id": "skel_conflict_quarrel",
+    "type": "conflict",
+    "title": "吵架",
+    "reusable": "limited",
+    "gate": {
+      "bond": 30,
+      "frictionMax": 85
+    },
+    "places": [
+      "home",
+      "town",
+      "school",
+      "pub"
+    ],
+    "times": [
+      "evening",
+      "night"
+    ],
+    "cooldownDays": 6,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "一件小事被她放大了",
+        "npcSlot": "占位对白：把话往重里说",
+        "options": [
+          {
+            "id": "o1",
+            "text": "先停一下，不接火",
+            "hint": "降温",
+            "effects": {
+              "friction": -2,
+              "trust": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "同样还回去",
+            "hint": "对撞",
+            "effects": {
+              "friction": 3,
+              "bond": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "两个人都不肯先低头",
+        "npcSlot": "占位对白：把最重的那句话留在门口",
+        "options": [
+          {
+            "id": "o1",
+            "text": "承认那句最重的话说错了",
+            "hint": "和好路径",
+            "effects": {
+              "friction": -3,
+              "trust": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "把门关上",
+            "hint": "冷处理",
+            "effects": {
+              "friction": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "吵完之后，两个人都没走",
+        "npcSlot": "占位对白：声音停了，气还没消",
+        "options": [
+          {
+            "id": "o1",
+            "text": "先递一句软话",
+            "hint": "下台阶",
+            "effects": {
+              "bond": 1,
+              "friction": -3
+            }
+          },
+          {
+            "id": "o2",
+            "text": "把道理讲完",
+            "hint": "较真",
+            "effects": {
+              "friction": 1,
+              "trust": 1
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「你根本就没当回事。」她把手里东西放下了。",
+      "n2": "「算了。」这两个字她说过很多次，这次最轻。",
+      "n3": "「你走吧。」她说，可自己站在原地没动。"
+    }
+  },
+  {
+    "id": "skel_conflict_coldwar",
+    "type": "conflict",
+    "title": "冷战",
+    "reusable": "limited",
+    "gate": {
+      "bond": 25,
+      "frictionMax": 85
+    },
+    "places": [
+      "home",
+      "school",
+      "cafe"
+    ],
+    "times": [
+      "morning",
+      "afternoon",
+      "evening"
+    ],
+    "cooldownDays": 7,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "她还在，但不主动开口",
+        "npcSlot": "占位对白：只做手上的事",
+        "options": [
+          {
+            "id": "o1",
+            "text": "先递一个台阶",
+            "hint": "和好路径",
+            "effects": {
+              "friction": -3,
+              "bond": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "陪她一起沉默",
+            "hint": "耗着",
+            "effects": {
+              "friction": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "沉默比争吵更磨人",
+        "npcSlot": "占位对白：终于先叹了口气",
+        "options": [
+          {
+            "id": "o1",
+            "text": "顺着这口气开口",
+            "hint": "接住",
+            "effects": {
+              "friction": -2,
+              "trust": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "等她先道歉",
+            "hint": "僵持",
+            "effects": {
+              "friction": 2,
+              "bond": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "她终于开口，但只说了半句",
+        "npcSlot": "占位对白：停在一半，等不等人接",
+        "options": [
+          {
+            "id": "o1",
+            "text": "接住那半句",
+            "hint": "接话",
+            "effects": {
+              "bond": 1,
+              "friction": -2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "等她说完整",
+            "hint": "不催",
+            "effects": {
+              "trust": 2
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "她抬头看了一眼，又低下去，像什么都没发生。",
+      "n2": "她终于叹了口气：「你到底想怎么样。」",
+      "n3": "「那天……」她开口，又停住，指尖敲着桌面。"
+    }
+  },
+  {
+    "id": "skel_conflict_makeup",
+    "type": "conflict",
+    "title": "和解",
+    "reusable": "limited",
+    "gate": {
+      "bond": 20,
+      "frictionMax": 70
+    },
+    "places": [
+      "home",
+      "park",
+      "cafe"
+    ],
+    "times": [
+      "afternoon",
+      "evening"
+    ],
+    "cooldownDays": 3,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "她主动出现，装作什么事都没有",
+        "npcSlot": "占位对白：先用日常话试探",
+        "options": [
+          {
+            "id": "o1",
+            "text": "顺着台阶接住",
+            "hint": "和好路径",
+            "effects": {
+              "friction": -3,
+              "bond": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "把旧账翻出来",
+            "hint": "重开",
+            "effects": {
+              "friction": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "她装作没事，其实在等一个说法",
+        "npcSlot": "占位对白：话说得比平时轻快，反而更假",
+        "options": [
+          {
+            "id": "o1",
+            "text": "把那天的事认下来",
+            "hint": "认",
+            "effects": {
+              "bond": 2,
+              "friction": -3
+            }
+          },
+          {
+            "id": "o2",
+            "text": "顺着她装作没事",
+            "hint": "顺",
+            "effects": {
+              "friction": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "说开之后，她松了一点",
+        "npcSlot": "占位对白：不再端着，也没立刻回到从前",
+        "options": [
+          {
+            "id": "o1",
+            "text": "不提旧账",
+            "hint": "翻篇",
+            "effects": {
+              "trust": 2,
+              "bond": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "把底线讲明",
+            "hint": "定界",
+            "effects": {
+              "trust": 1
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「今天天气还行。」她说得很自然，像昨天没有发生过什么。",
+      "n2": "「早过去了。」她笑着说，笑得很标准。",
+      "n3": "「行吧。」她吐出一口气，肩膀落下来一点。"
+    }
+  },
+  {
+    "id": "skel_conflict_boundary",
+    "type": "conflict",
+    "title": "踩到界线",
+    "reusable": "limited",
+    "gate": {
+      "bond": 30,
+      "trust": 20,
+      "frictionMax": 80
+    },
+    "places": [
+      "home",
+      "school",
+      "town"
+    ],
+    "times": [
+      "afternoon",
+      "evening"
+    ],
+    "cooldownDays": 8,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "你触到了她的硬线，自己还没察觉",
+        "npcSlot": "占位对白：反应比平时硬，把话截断",
+        "options": [
+          {
+            "id": "o1",
+            "text": "当场认下这条线",
+            "hint": "和好路径",
+            "effects": {
+              "friction": -4,
+              "trust": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "辩解自己不是那个意思",
+            "hint": "绕开",
+            "effects": {
+              "friction": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "她在等你决定要不要试探第二次",
+        "npcSlot": "占位对白：把界线再说一遍，语气更冷",
+        "options": [
+          {
+            "id": "o1",
+            "text": "保证不再试探",
+            "hint": "收住",
+            "effects": {
+              "friction": -2,
+              "trust": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "再试一次",
+            "hint": "越线",
+            "effects": {
+              "friction": 4,
+              "bond": -3
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "她给你最后一次确认的机会",
+        "npcSlot": "占位对白：很平静，平静到不像在生气",
+        "options": [
+          {
+            "id": "o1",
+            "text": "退一步，把界线记住",
+            "hint": "退",
+            "effects": {
+              "trust": 3,
+              "friction": -2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "再试一次",
+            "hint": "试",
+            "effects": {
+              "friction": 2
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「别往下说了。」她的语气突然硬了，像换了个人。",
+      "n2": "「我说过了。」她只重复这一句，不再多解释。",
+      "n3": "「你想清楚。」她说，「下次再这样，我不会再说第二遍。」"
+    }
+  },
+  {
+    "id": "skel_conflict_oldstory",
+    "type": "conflict",
+    "title": "旧事重提",
+    "reusable": "limited",
+    "gate": {
+      "bond": 25,
+      "trust": 25,
+      "frictionMax": 75
+    },
+    "places": [
+      "home",
+      "cafe",
+      "pub"
+    ],
+    "times": [
+      "evening",
+      "night"
+    ],
+    "cooldownDays": 10,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "一件过去的事被重新摆到台面上",
+        "npcSlot": "占位对白：反应暴露这件事一直没过去",
+        "options": [
+          {
+            "id": "o1",
+            "text": "只确认现在的立场",
+            "hint": "和好路径",
+            "effects": {
+              "trust": 2,
+              "friction": -2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "追问当年的细节",
+            "hint": "深挖",
+            "effects": {
+              "friction": 2,
+              "trust": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "旧事被摊开，她先看你的反应",
+        "npcSlot": "占位对白：不提要求，只把事实放好",
+        "options": [
+          {
+            "id": "o1",
+            "text": "承认当时做得不对",
+            "hint": "认",
+            "effects": {
+              "trust": 3,
+              "friction": -2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "解释当时的处境",
+            "hint": "解释",
+            "effects": {
+              "trust": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "旧事说完，气氛没有立刻回暖",
+        "npcSlot": "占位对白：话收住了，人还留着",
+        "options": [
+          {
+            "id": "o1",
+            "text": "给她时间消化",
+            "hint": "等",
+            "effects": {
+              "trust": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "当场把新的保证给出来",
+            "hint": "保证",
+            "effects": {
+              "bond": 1,
+              "trust": 1
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「那件事我以为已经过去了。」她放下杯子，没有再看你。",
+      "n2": "「我不是要你现在还。」她说，「我只是想听你怎么说。」",
+      "n3": "「知道了。」她点点头，没再往下问。"
+    }
+  }
+]

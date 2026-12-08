@@ -1,0 +1,15 @@
+{
+  "name": "AILN",
+  "version": "0.9.3",
+  "nickName": { "cn": "AI恋爱NPC", "en": "AI Love NPC" },
+  "scriptFileList_inject_early": ["dist/AILN.js"],
+  "scriptFileList_earlyload": ["dist/earlyload/earlyload.js"],
+  "scriptFileList_preload": ["dist/preload/preload.js"],
+  "scriptFileList": [],
+  "styleFileList": [],
+  "tweeFileList": ["twee/ailn-intimacy.twee"],
+  "imgFileList": [],
+  "replacePatchList": [],
+  "additionFile": ["README.md"],
+  "dependenceInfo": [{ "modName": "ModLoader", "version": "^2.0.0" }]
+}

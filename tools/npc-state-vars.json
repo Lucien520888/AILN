@@ -1,0 +1,756 @@
+{
+  "Robin": [
+    {
+      "var": "$robinromance",
+      "count": 320
+    },
+    {
+      "var": "$robin",
+      "count": 127
+    },
+    {
+      "var": "$robinPillory",
+      "count": 87
+    },
+    {
+      "var": "$robinmoney",
+      "count": 69
+    },
+    {
+      "var": "$robinmissing",
+      "count": 66
+    },
+    {
+      "var": "$robinSeen",
+      "count": 56
+    },
+    {
+      "var": "$robinhistory",
+      "count": 55
+    },
+    {
+      "var": "$robinReunionScene",
+      "count": 53
+    },
+    {
+      "var": "$robin_amusements",
+      "count": 53
+    },
+    {
+      "var": "$robinbed",
+      "count": 52
+    },
+    {
+      "var": "$robinexit",
+      "count": 47
+    },
+    {
+      "var": "$robinpaid",
+      "count": 40
+    },
+    {
+      "var": "$robinconsole",
+      "count": 30
+    },
+    {
+      "var": "$robinnote",
+      "count": 21
+    },
+    {
+      "var": "$robinCDI",
+      "count": 19
+    },
+    {
+      "var": "$robindebt",
+      "count": 16
+    },
+    {
+      "var": "$robindebtlimit",
+      "count": 16
+    },
+    {
+      "var": "$robindebtevent",
+      "count": 16
+    },
+    {
+      "var": "$robin_oxford_bare",
+      "count": 16
+    },
+    {
+      "var": "$robinPunishments",
+      "count": 13
+    },
+    {
+      "var": "$robinRentEvent",
+      "count": 13
+    },
+    {
+      "var": "$robinUniqueComments",
+      "count": 13
+    },
+    {
+      "var": "$robinfirstrentfight",
+      "count": 13
+    },
+    {
+      "var": "$robinFucked",
+      "count": 13
+    },
+    {
+      "var": "$robinroomentered",
+      "count": 12
+    },
+    {
+      "var": "$robindebtknown",
+      "count": 11
+    },
+    {
+      "var": "$robin_naked_room",
+      "count": 11
+    },
+    {
+      "var": "$robin_in_forest_shop",
+      "count": 10
+    },
+    {
+      "var": "$robin_injured",
+      "count": 10
+    },
+    {
+      "var": "$robinBeast",
+      "count": 10
+    },
+    {
+      "var": "$robinhugging",
+      "count": 9
+    },
+    {
+      "var": "$robinPostMortem",
+      "count": 9
+    },
+    {
+      "var": "$robinaverybeat",
+      "count": 9
+    },
+    {
+      "var": "$robinDice",
+      "count": 9
+    },
+    {
+      "var": "$robinMachineSpeed",
+      "count": 8
+    },
+    {
+      "var": "$robinmistknown",
+      "count": 8
+    },
+    {
+      "var": "$robinmist",
+      "count": 7
+    },
+    {
+      "var": "$robin_naked_fail",
+      "count": 7
+    },
+    {
+      "var": "$robinWatchingMasturbation",
+      "count": 7
+    },
+    {
+      "var": "$robinTraumaMultiplier",
+      "count": 6
+    }
+  ],
+  "Whitney": [
+    {
+      "var": "$whitneyromance",
+      "count": 167
+    },
+    {
+      "var": "$whitneymaths",
+      "count": 99
+    },
+    {
+      "var": "$whitneypantiescheck",
+      "count": 51
+    },
+    {
+      "var": "$whitneyRescueUniform",
+      "count": 37
+    },
+    {
+      "var": "$whitney_toys_search",
+      "count": 27
+    },
+    {
+      "var": "$whitneyskirtcheck",
+      "count": 24
+    },
+    {
+      "var": "$whitney_home_timer",
+      "count": 23
+    },
+    {
+      "var": "$whitneyRescueExit",
+      "count": 23
+    },
+    {
+      "var": "$whitneyReunionScene",
+      "count": 20
+    },
+    {
+      "var": "$whitney_home_stage",
+      "count": 19
+    },
+    {
+      "var": "$whitney_smoke",
+      "count": 18
+    },
+    {
+      "var": "$whitneyClothingChoice",
+      "count": 17
+    },
+    {
+      "var": "$whitneyCrossdressSchool",
+      "count": 14
+    },
+    {
+      "var": "$whitneyCrossdressSwimwear",
+      "count": 14
+    },
+    {
+      "var": "$whitneypantiesmaths",
+      "count": 12
+    },
+    {
+      "var": "$whitney_bailey_met",
+      "count": 10
+    },
+    {
+      "var": "$whitneyRescueAlone",
+      "count": 10
+    },
+    {
+      "var": "$whitneyThanks",
+      "count": 10
+    },
+    {
+      "var": "$whitneySeen",
+      "count": 9
+    },
+    {
+      "var": "$whitneychastity",
+      "count": 9
+    },
+    {
+      "var": "$whitneyShirtRiver",
+      "count": 9
+    },
+    {
+      "var": "$whitneyRescueStatus",
+      "count": 8
+    },
+    {
+      "var": "$whitneyrescued",
+      "count": 7
+    },
+    {
+      "var": "$whitney_familiar_seen",
+      "count": 6
+    },
+    {
+      "var": "$whitneyRescueSpecial",
+      "count": 6
+    },
+    {
+      "var": "$whitneyskirtmaths",
+      "count": 6
+    },
+    {
+      "var": "$whitneyUnlocksCage",
+      "count": 6
+    },
+    {
+      "var": "$whitney_shotgun",
+      "count": 6
+    },
+    {
+      "var": "$whitneyWilling",
+      "count": 5
+    },
+    {
+      "var": "$whitneyRng",
+      "count": 5
+    },
+    {
+      "var": "$whitney_home_invite",
+      "count": 5
+    },
+    {
+      "var": "$whitneyCrossdressNormalItems",
+      "count": 4
+    },
+    {
+      "var": "$whitney_hookah_visit",
+      "count": 4
+    },
+    {
+      "var": "$whitneyRoofKey",
+      "count": 4
+    },
+    {
+      "var": "$whitney_toilet",
+      "count": 4
+    },
+    {
+      "var": "$whitneyClothesGender",
+      "count": 4
+    },
+    {
+      "var": "$whitneyRescueSafe",
+      "count": 4
+    },
+    {
+      "var": "$whitneyPub",
+      "count": 3
+    },
+    {
+      "var": "$whitneyCrossdressSleepwear",
+      "count": 3
+    },
+    {
+      "var": "$whitneyCrossdressMakeup",
+      "count": 3
+    }
+  ],
+  "Kylar": [
+    {
+      "var": "$kylarSeen",
+      "count": 78
+    },
+    {
+      "var": "$kylar",
+      "count": 70
+    },
+    {
+      "var": "$kylarenglishstate",
+      "count": 54
+    },
+    {
+      "var": "$kylar_camera",
+      "count": 41
+    },
+    {
+      "var": "$kylarenglish",
+      "count": 37
+    },
+    {
+      "var": "$kylar_parents_trust",
+      "count": 33
+    },
+    {
+      "var": "$kylarbed",
+      "count": 25
+    },
+    {
+      "var": "$kylar_action",
+      "count": 22
+    },
+    {
+      "var": "$kylarexit",
+      "count": 21
+    },
+    {
+      "var": "$kylar_clothes",
+      "count": 17
+    },
+    {
+      "var": "$kylar_manor_secret",
+      "count": 13
+    },
+    {
+      "var": "$kylar_abduction_binds",
+      "count": 12
+    },
+    {
+      "var": "$kylar_abduction_grass",
+      "count": 10
+    },
+    {
+      "var": "$kylar_abduction_knife",
+      "count": 10
+    },
+    {
+      "var": "$kylarClothes",
+      "count": 9
+    },
+    {
+      "var": "$kylarBathroomGender",
+      "count": 9
+    },
+    {
+      "var": "$kylar_text_trigger",
+      "count": 8
+    },
+    {
+      "var": "$kylar_mad",
+      "count": 8
+    },
+    {
+      "var": "$kylar_abduction_bailey",
+      "count": 7
+    },
+    {
+      "var": "$kylarReunionScene",
+      "count": 7
+    },
+    {
+      "var": "$kylarwatchedtimer",
+      "count": 7
+    },
+    {
+      "var": "$kylar_clothes_init",
+      "count": 7
+    },
+    {
+      "var": "$kylarhypnosisfail",
+      "count": 7
+    },
+    {
+      "var": "$kylarDaily",
+      "count": 6
+    },
+    {
+      "var": "$kylar_abduction_password",
+      "count": 6
+    },
+    {
+      "var": "$kylar_abduction_torch",
+      "count": 6
+    },
+    {
+      "var": "$kylar_abduction_key",
+      "count": 6
+    },
+    {
+      "var": "$kylarsexcycle",
+      "count": 5
+    },
+    {
+      "var": "$kylarSleepEvent",
+      "count": 5
+    },
+    {
+      "var": "$kylarignored",
+      "count": 5
+    },
+    {
+      "var": "$kylarwatched",
+      "count": 5
+    },
+    {
+      "var": "$kylarBodywriting",
+      "count": 4
+    },
+    {
+      "var": "$kylar_abduction_stupid",
+      "count": 4
+    },
+    {
+      "var": "$kylarraped",
+      "count": 3
+    },
+    {
+      "var": "$kylartimer",
+      "count": 3
+    },
+    {
+      "var": "$kylarstreettimer",
+      "count": 3
+    },
+    {
+      "var": "$kylar_invite",
+      "count": 3
+    },
+    {
+      "var": "$kylarconfessiontimer",
+      "count": 3
+    },
+    {
+      "var": "$kylarhome",
+      "count": 3
+    },
+    {
+      "var": "$kylarhometimer",
+      "count": 3
+    }
+  ],
+  "Sydney": [
+    {
+      "var": "$sydneyromance",
+      "count": 339
+    },
+    {
+      "var": "$sydneySeen",
+      "count": 243
+    },
+    {
+      "var": "$sydney",
+      "count": 143
+    },
+    {
+      "var": "$sydneyConfession",
+      "count": 67
+    },
+    {
+      "var": "$sydneyComments",
+      "count": 46
+    },
+    {
+      "var": "$sydneyChastityKnown",
+      "count": 36
+    },
+    {
+      "var": "$sydneyPain",
+      "count": 31
+    },
+    {
+      "var": "$sydneyArousal",
+      "count": 27
+    },
+    {
+      "var": "$sydneyOral",
+      "count": 26
+    },
+    {
+      "var": "$sydneyPresent",
+      "count": 22
+    },
+    {
+      "var": "$sydneyFirstSeen",
+      "count": 18
+    },
+    {
+      "var": "$sydneyChastityRemoveIntro",
+      "count": 14
+    },
+    {
+      "var": "$sydneyUniqueComments",
+      "count": 13
+    },
+    {
+      "var": "$sydneyExit",
+      "count": 12
+    },
+    {
+      "var": "$sydneyTouch",
+      "count": 11
+    },
+    {
+      "var": "$sydneyStolenKnown",
+      "count": 11
+    },
+    {
+      "var": "$sydneyLibraryEvent",
+      "count": 11
+    },
+    {
+      "var": "$sydneyScience",
+      "count": 10
+    },
+    {
+      "var": "$sydneyFriendZoned",
+      "count": 10
+    },
+    {
+      "var": "$sydneyHairOption",
+      "count": 9
+    },
+    {
+      "var": "$sydneyChatState",
+      "count": 9
+    },
+    {
+      "var": "$sydney_toy",
+      "count": 8
+    },
+    {
+      "var": "$sydney_templeWork",
+      "count": 7
+    },
+    {
+      "var": "$sydneyHold",
+      "count": 7
+    },
+    {
+      "var": "$sydneyStop",
+      "count": 7
+    },
+    {
+      "var": "$sydneyHit",
+      "count": 7
+    },
+    {
+      "var": "$sydneyPlead",
+      "count": 7
+    },
+    {
+      "var": "$sydneyLeightonPlayerGuilty",
+      "count": 7
+    },
+    {
+      "var": "$sydneyRescueMessage",
+      "count": 6
+    },
+    {
+      "var": "$sydneyWhitneyBook",
+      "count": 6
+    },
+    {
+      "var": "$sydneyAnalRosary",
+      "count": 4
+    },
+    {
+      "var": "$sydneyNightmareDoor",
+      "count": 4
+    },
+    {
+      "var": "$sydneyChastityRemoveCorrupt",
+      "count": 4
+    },
+    {
+      "var": "$sydneyChastityRemovePure",
+      "count": 4
+    },
+    {
+      "var": "$sydneyGroped",
+      "count": 4
+    },
+    {
+      "var": "$sydneyDye",
+      "count": 4
+    },
+    {
+      "var": "$sydneyNightmareSyd",
+      "count": 3
+    },
+    {
+      "var": "$sydneyHairChangedComment",
+      "count": 3
+    },
+    {
+      "var": "$sydneyHairDone",
+      "count": 3
+    },
+    {
+      "var": "$sydneyStyle",
+      "count": 3
+    }
+  ],
+  "Alex": [
+    {
+      "var": "$farm_work",
+      "count": 690
+    },
+    {
+      "var": "$farm_assault",
+      "count": 388
+    },
+    {
+      "var": "$farm_stage",
+      "count": 240
+    },
+    {
+      "var": "$farm_fight",
+      "count": 107
+    },
+    {
+      "var": "$farm_naked",
+      "count": 31
+    },
+    {
+      "var": "$farm_penis_milk",
+      "count": 31
+    },
+    {
+      "var": "$farm_breast_milk",
+      "count": 24
+    },
+    {
+      "var": "$farm_attack_timer",
+      "count": 21
+    },
+    {
+      "var": "$farm_phase",
+      "count": 18
+    },
+    {
+      "var": "$farm_relax_drink",
+      "count": 14
+    },
+    {
+      "var": "$farm_end",
+      "count": 12
+    },
+    {
+      "var": "$farm_count",
+      "count": 9
+    },
+    {
+      "var": "$farm_yield_alex",
+      "count": 7
+    },
+    {
+      "var": "$farm_destroyed",
+      "count": 7
+    },
+    {
+      "var": "$farm_shift",
+      "count": 6
+    },
+    {
+      "var": "$farm_attacked",
+      "count": 6
+    },
+    {
+      "var": "$farm_countdown",
+      "count": 6
+    },
+    {
+      "var": "$farm_manors_usb",
+      "count": 5
+    },
+    {
+      "var": "$farm_kennel",
+      "count": 5
+    },
+    {
+      "var": "$farm_naked_alex",
+      "count": 5
+    },
+    {
+      "var": "$farm_fields_intro",
+      "count": 4
+    },
+    {
+      "var": "$farm_yield",
+      "count": 2
+    },
+    {
+      "var": "$farm_key",
+      "count": 2
+    },
+    {
+      "var": "$farm_aphrodisiac_corruption_reaction",
+      "count": 2
+    },
+    {
+      "var": "$farm_event",
+      "count": 2
+    },
+    {
+      "var": "$farm_assault_done",
+      "count": 1
+    }
+  ]
+}

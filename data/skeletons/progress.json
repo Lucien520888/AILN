@@ -1,0 +1,643 @@
+[
+  {
+    "id": "skel_prog_first_alone",
+    "type": "progress",
+    "title": "第一次独处",
+    "reusable": "once",
+    "gate": {
+      "bond": 30,
+      "trust": 15,
+      "stages": [
+        "familiar",
+        "ambiguous"
+      ]
+    },
+    "places": [
+      "home",
+      "cafe",
+      "park",
+      "lake"
+    ],
+    "times": [
+      "evening",
+      "night"
+    ],
+    "cooldownDays": 0,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "周围的人陆续走开，只剩你们两个",
+        "npcSlot": "占位对白：找个由头留下，语气比平时低",
+        "options": [
+          {
+            "id": "o1",
+            "text": "顺着她留下",
+            "hint": "接住",
+            "effects": {
+              "bond": 3,
+              "trust": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "先告辞",
+            "hint": "退半步",
+            "effects": {
+              "bond": -2,
+              "friction": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "安静让两个人都不知道怎么开口",
+        "npcSlot": "占位对白：说起一件只有独处时才说的事",
+        "options": [
+          {
+            "id": "o1",
+            "text": "认真听",
+            "hint": "不打断",
+            "effects": {
+              "trust": 3
+            }
+          },
+          {
+            "id": "o2",
+            "text": "把话题岔开",
+            "hint": "回避",
+            "effects": {
+              "friction": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "安静到了需要有人先说话的地步",
+        "npcSlot": "占位对白：开口又停下，等你接",
+        "options": [
+          {
+            "id": "o1",
+            "text": "先开口",
+            "hint": "破冰",
+            "effects": {
+              "bond": 2,
+              "trust": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "让沉默再待一会",
+            "hint": "等",
+            "effects": {
+              "trust": 1
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「再坐一会儿吧，反正也不急。」她没看你，先坐下了。",
+      "n2": "「有些话，人多的时候说不出来。」她停在这里，等你决定要不要听。",
+      "n3": "「……这里挺安静的。」她说完，自己先笑了一下。"
+    }
+  },
+  {
+    "id": "skel_prog_confess",
+    "type": "progress",
+    "title": "表白",
+    "reusable": "once",
+    "gate": {
+      "bond": 55,
+      "trust": 30,
+      "frictionMax": 40,
+      "stages": [
+        "ambiguous"
+      ]
+    },
+    "places": [
+      "park",
+      "lake",
+      "home",
+      "beach"
+    ],
+    "times": [
+      "evening",
+      "night"
+    ],
+    "cooldownDays": 0,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "她把话在心里过了很多遍，还是说得磕绊",
+        "npcSlot": "占位对白：表白，但中途卡住",
+        "options": [
+          {
+            "id": "o1",
+            "text": "让她说完",
+            "hint": "不抢话",
+            "effects": {
+              "bond": 3,
+              "trust": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "替她把话说完",
+            "hint": "抢答",
+            "effects": {
+              "bond": 2,
+              "friction": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "话落地之后，轮到你回答",
+        "npcSlot": "占位对白：不催，只是等",
+        "options": [
+          {
+            "id": "o1",
+            "text": "给出明确的答案",
+            "hint": "负责",
+            "effects": {
+              "bond": 4,
+              "trust": 3
+            }
+          },
+          {
+            "id": "o2",
+            "text": "说要再想想",
+            "hint": "拖延",
+            "effects": {
+              "bond": -2,
+              "friction": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "你的回答落下之后",
+        "npcSlot": "占位对白：屏住呼吸，等一个准话",
+        "options": [
+          {
+            "id": "o1",
+            "text": "答应，并把话说实",
+            "hint": "答应",
+            "effects": {
+              "bond": 3,
+              "trust": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "不立刻答应，但把原因说清",
+            "hint": "缓",
+            "effects": {
+              "trust": 2
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「我……算了，说出来就回不去了。」她攥了一下袖口，又松开。",
+      "n2": "「你不用现在答。」她说完这句，反而更紧张了。",
+      "n3": "她没有催，只是把手收紧了一点。"
+    }
+  },
+  {
+    "id": "skel_prog_together",
+    "type": "progress",
+    "title": "确定关系",
+    "reusable": "once",
+    "gate": {
+      "bond": 65,
+      "trust": 40,
+      "frictionMax": 35,
+      "stages": [
+        "ambiguous"
+      ]
+    },
+    "places": [
+      "home",
+      "park",
+      "cafe"
+    ],
+    "times": [
+      "evening",
+      "night"
+    ],
+    "cooldownDays": 0,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "她用一件很小的事确认「我们算是什么」",
+        "npcSlot": "占位对白：绕着问，不直说",
+        "options": [
+          {
+            "id": "o1",
+            "text": "把话说清楚",
+            "hint": "直接",
+            "effects": {
+              "bond": 4,
+              "trust": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "继续打岔",
+            "hint": "逃避",
+            "effects": {
+              "friction": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "她最后给的是一句平常话，不是誓言",
+        "npcSlot": "占位对白：确认关系，语气刻意放轻",
+        "options": [
+          {
+            "id": "o1",
+            "text": "接住这句平常话",
+            "hint": "稳",
+            "effects": {
+              "bond": 3,
+              "trust": 3
+            }
+          },
+          {
+            "id": "o2",
+            "text": "要求更重的承诺",
+            "hint": "加压",
+            "effects": {
+              "bond": 1,
+              "friction": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "关系定下来之后的第一个平常时刻",
+        "npcSlot": "占位对白：故意说得像什么都没变",
+        "options": [
+          {
+            "id": "o1",
+            "text": "照常相处",
+            "hint": "照常",
+            "effects": {
+              "trust": 2,
+              "bond": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "把该说的边界说清",
+            "hint": "定界",
+            "effects": {
+              "trust": 1
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「我们这样……算什么？」她问得很轻，像怕被谁听见。",
+      "n2": "「那就这样吧。」她说完，自己先笑了一下。",
+      "n3": "「那就……还跟平时一样？」她问，自己也不太确定。"
+    }
+  },
+  {
+    "id": "skel_prog_anniversary",
+    "type": "progress",
+    "title": "纪念日",
+    "reusable": "once",
+    "gate": {
+      "bond": 70,
+      "trust": 45,
+      "stages": [
+        "together"
+      ]
+    },
+    "places": [
+      "home",
+      "cafe",
+      "lake",
+      "beach"
+    ],
+    "times": [
+      "afternoon",
+      "evening"
+    ],
+    "cooldownDays": 0,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "她记得的日子，你未必记得",
+        "npcSlot": "占位对白：不提，只把今天过得不一样",
+        "options": [
+          {
+            "id": "o1",
+            "text": "反应过来并说破",
+            "hint": "坦白",
+            "effects": {
+              "bond": 3,
+              "trust": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "装作今天很普通",
+            "hint": "顺着",
+            "effects": {
+              "bond": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "你反应过来时，她已经把话岔开",
+        "npcSlot": "占位对白：说「没什么」，但没走",
+        "options": [
+          {
+            "id": "o1",
+            "text": "把今天补回来",
+            "hint": "补救",
+            "effects": {
+              "bond": 3,
+              "trust": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "下次再说",
+            "hint": "搁置",
+            "effects": {
+              "bond": -2,
+              "friction": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "她把岔开的话又绕回来",
+        "npcSlot": "占位对白：装作随口，其实记了很久",
+        "options": [
+          {
+            "id": "o1",
+            "text": "接住，并补上自己的那份",
+            "hint": "接",
+            "effects": {
+              "bond": 3
+            }
+          },
+          {
+            "id": "o2",
+            "text": "老实说忘了",
+            "hint": "实说",
+            "effects": {
+              "trust": 1,
+              "friction": 1
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「今天？没什么特别的。」她把窗帘拉开了一点。",
+      "n2": "「真的没什么。」她说得很稳，手却停在半空。",
+      "n3": "「今天也没什么特别的。」她说完，看了你一眼。"
+    }
+  },
+  {
+    "id": "skel_prog_first_stay",
+    "type": "progress",
+    "title": "第一次留下过夜",
+    "reusable": "once",
+    "gate": {
+      "bond": 75,
+      "trust": 50,
+      "frictionMax": 30,
+      "stages": [
+        "together"
+      ]
+    },
+    "places": [
+      "home"
+    ],
+    "times": [
+      "night"
+    ],
+    "cooldownDays": 0,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "天晚了，她没有先走的意思",
+        "npcSlot": "占位对白：绕着「要不要留下」说话",
+        "options": [
+          {
+            "id": "o1",
+            "text": "把决定权交给她",
+            "hint": "尊重",
+            "effects": {
+              "trust": 3,
+              "bond": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "替她做决定",
+            "hint": "越界",
+            "effects": {
+              "bond": 1,
+              "friction": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "她坐回原处，把今晚留给你安排",
+        "npcSlot": "占位对白：只问一句「可以吗」",
+        "options": [
+          {
+            "id": "o1",
+            "text": "把边界说清楚",
+            "hint": "稳",
+            "effects": {
+              "trust": 3
+            }
+          },
+          {
+            "id": "o2",
+            "text": "不作声",
+            "hint": "暧昧",
+            "effects": {
+              "bond": 2,
+              "friction": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "灯关了，两个人都没有睡意",
+        "npcSlot": "占位对白：找话说，声音比白天轻",
+        "options": [
+          {
+            "id": "o1",
+            "text": "先聊点无关的",
+            "hint": "缓",
+            "effects": {
+              "trust": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "直接问她紧不紧张",
+            "hint": "直问",
+            "effects": {
+              "bond": 1,
+              "trust": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n4",
+        "scene": "她往你这边挪了一点",
+        "npcSlot": "占位对白：不解释，也不退回去",
+        "options": [
+          {
+            "id": "o1",
+            "text": "不动，等她自己决定",
+            "hint": "等",
+            "effects": {
+              "trust": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "伸手确认",
+            "hint": "确认",
+            "effects": {
+              "bond": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "n5",
+        "scene": "界线被摆到明面上",
+        "npcSlot": "占位对白：把话说清楚，不留含糊",
+        "options": [
+          {
+            "id": "o1",
+            "text": "停下来问清楚",
+            "hint": "停",
+            "effects": {
+              "trust": 3
+            }
+          },
+          {
+            "id": "o2",
+            "text": "顺着气氛继续",
+            "hint": "继续",
+            "effects": {
+              "bond": 2,
+              "lust": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n6",
+        "scene": "夜里安静下来",
+        "npcSlot": "占位对白：气息慢下来，谁都没先睡",
+        "options": [
+          {
+            "id": "o1",
+            "text": "守着没睡",
+            "hint": "守",
+            "effects": {
+              "bond": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "先睡着",
+            "hint": "睡",
+            "effects": {
+              "trust": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n7",
+        "scene": "天快亮时她先醒",
+        "npcSlot": "占位对白：没叫你，先看了一会",
+        "options": [
+          {
+            "id": "o1",
+            "text": "装睡让她看",
+            "hint": "装",
+            "effects": {
+              "bond": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "睁开眼对上",
+            "hint": "对上",
+            "effects": {
+              "bond": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "n8",
+        "scene": "该起身了",
+        "npcSlot": "占位对白：把昨晚收进一句平常话里",
+        "options": [
+          {
+            "id": "o1",
+            "text": "约下一次",
+            "hint": "约",
+            "effects": {
+              "bond": 2,
+              "trust": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "把今晚当普通一夜",
+            "hint": "淡",
+            "effects": {
+              "trust": 1
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「这么晚了……你打算怎么办？」她问得像在问自己。",
+      "n2": "「我留下，可以吗？」她把这句话说得很慢。",
+      "n3": "「睡不着。」她在黑暗里说，声音很近。",
+      "n4": "被子响了一下，她的手碰到你的手，没有收回去。",
+      "n5": "「你想清楚。」她说得很轻，却没有退开。",
+      "n6": "呼吸声慢慢匀了，她还睁着眼。",
+      "n7": "天光进来时，她正侧着身看你。",
+      "n8": "「该起了。」她说，先坐了起来。"
+    }
+  }
+]

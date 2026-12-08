@@ -1,0 +1,206 @@
+[
+  {
+    "id": "skel_outsider_gossip",
+    "type": "outsider",
+    "title": "被议论",
+    "reusable": "limited",
+    "gate": {
+      "bond": 45,
+      "trust": 25
+    },
+    "places": [
+      "school",
+      "town",
+      "pub",
+      "shopping_centre"
+    ],
+    "times": [
+      "morning",
+      "afternoon"
+    ],
+    "cooldownDays": 20,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "关于你们的话传到了当事人耳朵里",
+        "npcSlot": "占位对白：第一反应是撇清，第二反应是看你",
+        "options": [
+          {
+            "id": "o1",
+            "text": "在人前认下这层关系",
+            "hint": "站定",
+            "effects": {
+              "bond": 3,
+              "fame": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "顺着她说只是朋友",
+            "hint": "退",
+            "effects": {
+              "bond": -2,
+              "friction": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "两个人都得决定要不要在人前承认",
+        "npcSlot": "占位对白：把选择摆到你面前",
+        "options": [
+          {
+            "id": "o1",
+            "text": "当众把话说清",
+            "hint": "承担",
+            "effects": {
+              "bond": 3,
+              "trust": 2,
+              "fame": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "关起门再谈",
+            "hint": "私下",
+            "effects": {
+              "trust": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "人前的态度，现在必须定",
+        "npcSlot": "占位对白：不催你，但也不替你答",
+        "options": [
+          {
+            "id": "o1",
+            "text": "当众承认关系",
+            "hint": "认",
+            "effects": {
+              "bond": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "先划清界限",
+            "hint": "撇",
+            "effects": {
+              "friction": 1,
+              "trust": 1
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「你别听他们乱说。」她说完，先看了你一眼。",
+      "n2": "「所以，你要怎么答？」她把问题原样递回来。",
+      "n3": "「你怎么说都行。」她看着别处，声音很平。"
+    }
+  },
+  {
+    "id": "skel_outsider_vanilla",
+    "type": "outsider",
+    "title": "原版 NPC 介入",
+    "reusable": "limited",
+    "gate": {
+      "bond": 40,
+      "trust": 20
+    },
+    "places": [
+      "town",
+      "school",
+      "park",
+      "pub"
+    ],
+    "times": [
+      "afternoon",
+      "evening"
+    ],
+    "cooldownDays": 25,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "一个熟面孔把话插了进来，气氛立刻变了",
+        "npcSlot": "占位对白：在来人面前换了副样子",
+        "options": [
+          {
+            "id": "o1",
+            "text": "配合她把场面撑住",
+            "hint": "同阵线",
+            "effects": {
+              "bond": 2,
+              "trust": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "当场把话挑明",
+            "hint": "拆台",
+            "effects": {
+              "friction": 3,
+              "bond": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "人走后她没有马上解释，先看你怎么想",
+        "npcSlot": "占位对白：问你刚才那一下是什么意思",
+        "options": [
+          {
+            "id": "o1",
+            "text": "把我的立场说清",
+            "hint": "坦白",
+            "effects": {
+              "trust": 3,
+              "bond": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "反问她和那人什么关系",
+            "hint": "试探",
+            "effects": {
+              "friction": 2,
+              "trust": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "人走后，她等你先开口",
+        "npcSlot": "占位对白：把刚才的话咽回去，留给你",
+        "options": [
+          {
+            "id": "o1",
+            "text": "先问她怎么想",
+            "hint": "问",
+            "effects": {
+              "trust": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "直接表明立场",
+            "hint": "定",
+            "effects": {
+              "bond": 2,
+              "friction": 1
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「哟，你们俩这是……」来人话没说完，她已经换了个站姿。",
+      "n2": "「刚才那下，你是什么意思？」人一走，她就问了。",
+      "n3": "「他说的那些……」她停住，「你想说什么就说。」"
+    }
+  }
+]

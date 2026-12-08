@@ -1,0 +1,508 @@
+[
+  {
+    "id": "skel_care_sick",
+    "type": "care",
+    "title": "生病",
+    "reusable": "limited",
+    "gate": {
+      "bond": 25,
+      "trust": 10
+    },
+    "places": [
+      "home",
+      "school",
+      "cafe"
+    ],
+    "times": [
+      "morning",
+      "afternoon",
+      "evening"
+    ],
+    "cooldownDays": 12,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "她状态明显不对，还在硬撑",
+        "npcSlot": "占位对白：先否认，随后撑不住",
+        "options": [
+          {
+            "id": "o1",
+            "text": "把药和水放到她手边",
+            "hint": "照顾",
+            "effects": {
+              "bond": 2,
+              "trust": 3
+            }
+          },
+          {
+            "id": "o2",
+            "text": "劝她回去休息",
+            "hint": "克制",
+            "effects": {
+              "trust": 2,
+              "bond": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "她接受了照顾，也默认了你可以进来",
+        "npcSlot": "占位对白：声音比平时低，没赶你走",
+        "options": [
+          {
+            "id": "o1",
+            "text": "留在旁边",
+            "hint": "陪",
+            "effects": {
+              "bond": 3,
+              "trust": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "交代完就走",
+            "hint": "不打扰",
+            "effects": {
+              "trust": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "她睡下之前还惦记着没做完的事",
+        "npcSlot": "占位对白：声音越来越低，还在交代",
+        "options": [
+          {
+            "id": "o1",
+            "text": "替她把剩下的事记下来",
+            "hint": "接手",
+            "effects": {
+              "trust": 2,
+              "bond": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "让她先睡，明天再说",
+            "hint": "按住",
+            "effects": {
+              "trust": 1
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「我没事。」她说完就咳了一声，自己也知道这话不成立。",
+      "n2": "「……你还在啊。」她没有抬头，声音闷在被子里。",
+      "n3": "「明天……那个还没……」话没说完，她已经睡着了。"
+    }
+  },
+  {
+    "id": "skel_care_hurt",
+    "type": "care",
+    "title": "受伤",
+    "reusable": "limited",
+    "gate": {
+      "bond": 20,
+      "trust": 20
+    },
+    "places": [
+      "home",
+      "alley",
+      "school"
+    ],
+    "times": [
+      "evening",
+      "night"
+    ],
+    "cooldownDays": 10,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "她身上带了伤，不想让人看见",
+        "npcSlot": "占位对白：把袖子往下拉",
+        "options": [
+          {
+            "id": "o1",
+            "text": "不问缘由，先处理伤口",
+            "hint": "先做事",
+            "effects": {
+              "trust": 3,
+              "bond": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "追问是谁干的",
+            "hint": "逼问",
+            "effects": {
+              "friction": 2,
+              "trust": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "她终于把袖子卷起来，让你看那道伤",
+        "npcSlot": "占位对白：先说不严重，随后不再遮掩",
+        "options": [
+          {
+            "id": "o1",
+            "text": "先处理伤口",
+            "hint": "动手",
+            "effects": {
+              "bond": 2,
+              "trust": 3
+            }
+          },
+          {
+            "id": "o2",
+            "text": "问她怎么弄的",
+            "hint": "追问",
+            "effects": {
+              "trust": 2
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "处理完，她把袖子拉回去",
+        "npcSlot": "占位对白：道谢说得很轻，像不想被听见",
+        "options": [
+          {
+            "id": "o1",
+            "text": "不追问",
+            "hint": "留白",
+            "effects": {
+              "trust": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "说明天再来换药",
+            "hint": "约定",
+            "effects": {
+              "bond": 2,
+              "trust": 1
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「别看了，小伤。」她把手背到身后，动作比话快。",
+      "n2": "「别大惊小怪。」她这么说，手却没有缩回去。",
+      "n3": "「……谢了。」她拉好袖子，没再看你。"
+    }
+  },
+  {
+    "id": "skel_care_low",
+    "type": "care",
+    "title": "失落",
+    "reusable": "limited",
+    "gate": {
+      "bond": 30,
+      "trust": 15
+    },
+    "places": [
+      "home",
+      "park",
+      "lake"
+    ],
+    "times": [
+      "afternoon",
+      "evening",
+      "night"
+    ],
+    "cooldownDays": 9,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "她这天什么都不想干",
+        "npcSlot": "占位对白：不解释原因，只让你待在旁边",
+        "options": [
+          {
+            "id": "o1",
+            "text": "陪着，不问",
+            "hint": "静",
+            "effects": {
+              "trust": 3,
+              "bond": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "想办法逗她",
+            "hint": "活跃",
+            "effects": {
+              "bond": 1,
+              "friction": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "她缓过来以后，提起那天你没问",
+        "npcSlot": "占位对白：说「谢谢你没问」",
+        "options": [
+          {
+            "id": "o1",
+            "text": "说下次也可以不说",
+            "hint": "给空间",
+            "effects": {
+              "trust": 2,
+              "bond": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "顺势问她发生了什么",
+            "hint": "补问",
+            "effects": {
+              "bond": 1,
+              "friction": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "临走前她说明天可能还是这样",
+        "npcSlot": "占位对白：提前把最坏的情况说出来",
+        "options": [
+          {
+            "id": "o1",
+            "text": "告诉她你会来",
+            "hint": "承诺",
+            "effects": {
+              "bond": 2,
+              "trust": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "只说随时可以找你",
+            "hint": "留门",
+            "effects": {
+              "trust": 2
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「今天别管我。」她说完，又补了一句，「也别走。」",
+      "n2": "「那天……谢谢你没问。」她把这句话说得很轻。",
+      "n3": "「明天我可能还是这样。」她说完，像是在等你退缩。"
+    }
+  },
+  {
+    "id": "skel_care_night",
+    "type": "care",
+    "title": "夜谈",
+    "reusable": "limited",
+    "gate": {
+      "bond": 30,
+      "trust": 30
+    },
+    "places": [
+      "home",
+      "park",
+      "lake"
+    ],
+    "times": [
+      "night"
+    ],
+    "cooldownDays": 7,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "夜里她睡不着，碰上了同样没睡的你",
+        "npcSlot": "占位对白：先聊无关的事，慢慢往里走",
+        "options": [
+          {
+            "id": "o1",
+            "text": "跟着她往里走",
+            "hint": "接住",
+            "effects": {
+              "trust": 3,
+              "bond": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "把话题拉回轻松处",
+            "hint": "刹车",
+            "effects": {
+              "bond": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "夜谈到某个点，她开始说真话",
+        "npcSlot": "占位对白：句子变短，不再绕",
+        "options": [
+          {
+            "id": "o1",
+            "text": "顺着听下去",
+            "hint": "听",
+            "effects": {
+              "trust": 3,
+              "bond": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "把话题轻轻岔开",
+            "hint": "收",
+            "effects": {
+              "trust": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "天亮前她先睡着了",
+        "npcSlot": "占位对白：半梦半醒地嘟囔一句",
+        "options": [
+          {
+            "id": "o1",
+            "text": "替她把被子拉好",
+            "hint": "照顾",
+            "effects": {
+              "bond": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "留张纸条先走",
+            "hint": "不打扰",
+            "effects": {
+              "trust": 2
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「你也睡不着？」她在暗处问，声音比白天近。",
+      "n2": "「其实我……」她停了一下，还是继续说了。",
+      "n3": "「再坐一会。」她闭着眼说，声音已经很轻。"
+    }
+  },
+  {
+    "id": "skel_care_depend",
+    "type": "care",
+    "title": "依赖成形",
+    "reusable": "limited",
+    "gate": {
+      "bond": 55,
+      "trust": 35,
+      "stages": [
+        "ambiguous",
+        "together"
+      ]
+    },
+    "places": [
+      "home",
+      "cafe",
+      "park"
+    ],
+    "times": [
+      "afternoon",
+      "evening"
+    ],
+    "cooldownDays": 14,
+    "nodes": [
+      {
+        "id": "n1",
+        "scene": "她开始默认你会出现",
+        "npcSlot": "占位对白：某天你没来，反应比预期大",
+        "options": [
+          {
+            "id": "o1",
+            "text": "解释并道歉",
+            "hint": "负责",
+            "effects": {
+              "trust": 2,
+              "friction": -1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "觉得她小题大做",
+            "hint": "轻视",
+            "effects": {
+              "friction": 3,
+              "bond": -2
+            }
+          }
+        ]
+      },
+      {
+        "id": "n2",
+        "scene": "她意识到自己收不住，收了一下",
+        "npcSlot": "占位对白：把依赖说破一半",
+        "options": [
+          {
+            "id": "o1",
+            "text": "告诉她可以依赖",
+            "hint": "确认",
+            "effects": {
+              "bond": 3,
+              "trust": 2
+            }
+          },
+          {
+            "id": "o2",
+            "text": "保持距离",
+            "hint": "拉开",
+            "effects": {
+              "bond": -2,
+              "friction": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "n3",
+        "scene": "她开始试探你会不会一直在",
+        "npcSlot": "占位对白：问得很随意，眼神却没离开",
+        "options": [
+          {
+            "id": "o1",
+            "text": "给一个明确的回答",
+            "hint": "定",
+            "effects": {
+              "bond": 3,
+              "trust": 1
+            }
+          },
+          {
+            "id": "o2",
+            "text": "说现在还不能承诺",
+            "hint": "实说",
+            "effects": {
+              "trust": 2,
+              "friction": 1
+            }
+          }
+        ]
+      }
+    ],
+    "fallbackText": {
+      "n1": "「你昨天没来。」她说得像在陈述天气，尾音却掉了下去。",
+      "n2": "「我不该这么在意。」她说完，自己先皱了眉。",
+      "n3": "「你以后也会这样吧？」她问得像在说别人的事。"
+    }
+  }
+]

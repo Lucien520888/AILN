@@ -1,0 +1,25 @@
+{
+  "name": "ailn",
+  "version": "0.9.3",
+  "description": "AI Love NPC — DoL mod (second-tier: half-in-world)",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc -p ./tsconfig.json --noEmit",
+    "test": "tsc -p ./tsconfig.test.json && node ./build-test/tests/smoke.test.js && node ./build-test/tests/phase2.test.js",
+    "gen:data": "node ./tools/build-skeleton-data.js && node ./tools/build-original-vars.js",
+    "build:webpack": "webpack -c ./webpack.config.js",
+    "build:boot": "node ./tools/build-boot.js",
+    "build": "npm run build:webpack && npm run build:boot",
+    "pack": "powershell -NoProfile -ExecutionPolicy Bypass -File ./tools/pack.ps1"
+  },
+  "devDependencies": {
+    "css-loader": "^6.8.1",
+    "fork-ts-checker-webpack-plugin": "^8.0.0",
+    "style-loader": "^3.3.3",
+    "ts-loader": "^9.4.4",
+    "typescript": "^5.1.6",
+    "webpack": "^5.88.2",
+    "webpack-cli": "^5.1.4"
+  }
+}
+
